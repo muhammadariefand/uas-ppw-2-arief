@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Pekerjaan extends Model
 {
     protected $table = 'pekerjaan';
+    protected $fillable = ['nama', 'deskripsi'];
+
 
     public function pegawai()
     {
