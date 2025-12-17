@@ -4,6 +4,19 @@
 @section('content')
     <section class="p-4 bg-white rounded-lg min-h-[50vh]">
         <h1 class="text-3xl font-bold text-[#C0392B] mb-6 text-center">Pekerjaan</h1>
+        {{-- NOTIFIKASI --}}
+        @if (session('success'))
+            <div class="mb-4 p-4 rounded bg-green-100 text-green-800 border border-green-300">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="mb-4 p-4 rounded bg-red-100 text-red-800 border border-red-300">
+                {{ session('error') }}
+            </div>
+        @endif
+
         <div class="mx-auto max-w-screen-xl">
             <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <a href="{{ route('pekerjaan.add') }}" class="rounded-md bg-green-600 px-4 py-2 text-sm text-white hover:bg-green-700">
@@ -54,8 +67,10 @@
                         @endforelse
                     </tbody>
                 </table>
+                <div class="mt-4">
+                    {{ $data->links() }}
+                </div>
             </div>
-
         </div>
     </section>
 @endsection
